@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>N-Saeng (N生) — a life in seven rooms</title>
+<meta name="description" content="A short life-simulation story: ten small memories, seven rooms from age 5 to 35, hidden stats, five minigames and twelve endings.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bg" class="bg"></div><div id="bg2" class="bg"></div>
+<canvas id="view" aria-hidden="true"></canvas>
+<div id="mg" class="mg" hidden></div>
+
+<header id="hud" class="hud" hidden>
+  <div class="brand"><span class="brand-n">N</span><span class="brand-sei">生</span></div>
+  <ol id="thread" class="thread" aria-label="Life so far"></ol>
+  <div class="hud-right">
+    <button id="btn-memories" class="pill btn" type="button">Endings 0/12</button>
+    <button id="btn-sound" class="iconbtn btn" type="button" aria-label="Sound on">&#9834;</button>
+  </div>
+</header>
+
+<section id="card" class="card" hidden aria-live="polite">
+  <div class="card-head">
+    <span id="c-age" class="chip">Age 5</span>
+    <span id="c-place" class="c-place">Sunflower Kindergarten</span>
+    <span id="c-year" class="c-year">Spring 1996</span>
+  </div>
+  <div id="c-scroll" class="card-scroll">
+    <div class="card-flow">
+      <div id="c-body" class="c-body"></div>
+      <p id="c-feel" class="feel" hidden></p>
+      <div id="c-choices" class="choices"></div>
+      <div class="card-foot"><button id="c-next" class="btn primary" type="button" hidden>Continue</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="title" class="screen title">
+  <div class="title-inner">
+    <h1 class="logo"><span class="logo-n">N</span><span class="logo-sei">生</span></h1>
+    <p class="logo-en">N-Saeng</p>
+    <p class="tag">One life. Seven rooms. Nobody tells you your stats.</p>
+    <div class="title-btns">
+      <button id="btn-start" class="btn primary big" type="button">Begin a life</button>
+      <button id="btn-memories2" class="btn ghost" type="button">Endings found</button>
+    </div>
+    <p class="hint">About 15–20 minutes. Sound on, if you can.</p>
+  </div>
+  <p class="credit">Story, code, 3D rooms and music made with Claude · <button id="btn-credits" class="linkbtn" type="button">Credits</button></p>
+</section>
+
+<section id="agecard" class="screen agecard" hidden>
+  <div class="age-num" id="ag-num">5</div>
+  <div class="age-sub"><span id="ag-year">Spring 1996</span><span class="dot">·</span><span id="ag-place">Sunflower Kindergarten</span></div>
+</section>
+
+<section id="ending" class="screen ending" hidden>
+  <div class="end-inner">
+    <p class="end-kicker" id="e-kicker">Ending 3 of 12</p>
+    <h2 class="end-title" id="e-title">At Your Own Pace</h2>
+    <p class="end-job" id="e-job">Values</p>
+    <p class="end-text" id="e-text"></p>
+    <p class="end-found" id="e-found"></p>
+    <div class="end-btns">
+      <button id="btn-again" class="btn primary" type="button">Live another life</button>
+      <button id="btn-memories3" class="btn ghost" type="button">Endings found</button>
+    </div>
+  </div>
+</section>
+
+<section id="memories" class="screen memories" hidden>
+  <div class="mem-inner">
+    <div class="mem-head"><h2>Endings found</h2><button id="btn-closemem" class="btn ghost" type="button">Close</button></div>
+    <div id="mem-grid" class="mem-grid"></div>
+  </div>
+</section>
+
+<section id="credits" class="screen memories" hidden>
+  <div class="mem-inner credits-inner">
+    <div class="mem-head"><h2>Credits</h2><button id="btn-closecred" class="btn ghost" type="button">Close</button></div>
+    <div class="cred-text">
+      <p><b>Concept and design document:</b> N-Saeng (N生) game plan by the entrant.</p>
+      <p><b>Built with Claude</b> (Anthropic): story text, code, the seven Blender rooms (modelled by script and light-baked in Cycles), characters, minigames and the procedural music and sound.</p>
+      <p><b>Libraries:</b> three.js (MIT). <b>Fonts:</b> Inter, Fraunces and Noto Serif KR (SIL Open Font License).</p>
+      <p>No sound files are used. Every note is synthesised live in your browser.</p>
+    </div>
+  </div>
+</section>
+
+<script src="vendor/three.bundle.min.js"></script>
+<script src="story.js"></script>
+<script src="audio.js"></script>
+<script src="world.js"></script>
+<script src="ink.js"></script>
+<script src="ui.js"></script>
+<script src="minigames.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
